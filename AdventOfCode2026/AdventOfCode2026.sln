@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdventOfCode2026", "AdventOfCode2026\AdventOfCode2026.csproj", "{22CCE7DC-3A96-4C23-89D6-A3704CAC4266}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{22CCE7DC-3A96-4C23-89D6-A3704CAC4266}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22CCE7DC-3A96-4C23-89D6-A3704CAC4266}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22CCE7DC-3A96-4C23-89D6-A3704CAC4266}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22CCE7DC-3A96-4C23-89D6-A3704CAC4266}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {691B82A7-09AC-4C78-9CA7-54B94B8F05D2}
+	EndGlobalSection
+EndGlobal
