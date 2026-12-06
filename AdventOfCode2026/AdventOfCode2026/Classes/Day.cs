@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AdventOfCode2026.Classes
 {
-    public abstract class Day
+    public class Day
     {
         private const string _inputPath = "C:\\Users\\adamr\\Documents\\GitHub\\Advent_Of_Code\\advent-of-code-2026\\AdventOfCode2026\\AdventOfCode2026\\Input\\";
         private const string _outputPath = "C:\\Users\\adamr\\Documents\\GitHub\\Advent_Of_Code\\advent-of-code-2026\\AdventOfCode2026\\AdventOfCode2026\\Output\\";
