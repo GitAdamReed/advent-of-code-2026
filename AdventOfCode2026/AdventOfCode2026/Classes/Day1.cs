@@ -10,10 +10,11 @@ namespace AdventOfCode2026.Classes
     {
         protected override void CreateOutput()
         {
-            File.WriteAllText(GetTextFilePath("output"), $"Part 1: {GetMostCommonProduct()}");
+            File.WriteAllText(GetTextFilePath("output"), $"Part 1: {GetMostCommonProduct()}\n");
+            File.AppendAllText(GetTextFilePath("output"), $"Part 2: {GetLeastCommonProduct()}");
         }
 
-        private int GetMostCommonProduct()
+        private Dictionary<string, int> GetOrderedIds()
         {
             string[] input = File.ReadAllLines(GetTextFilePath("input"));
             Dictionary<string, int> numDict = new();
@@ -30,10 +31,21 @@ namespace AdventOfCode2026.Classes
                 }
             }
 
-            var orderedDict = numDict.OrderByDescending(num => num.Value).ToDictionary<string, int>();
-            string[] orderedDictTopThree = orderedDict.Keys.Take(3).ToArray();
+            return numDict.OrderByDescending(num => num.Value).ToDictionary<string, int>();
+        }
+        
+        private int GetMostCommonProduct()
+        {
+            string[] orderedDictTopThree = GetOrderedIds().Keys.Take(3).ToArray();
 
             return Int32.Parse(orderedDictTopThree[0]) * Int32.Parse(orderedDictTopThree[1]) * Int32.Parse(orderedDictTopThree[2]);
+        }
+
+        private int GetLeastCommonProduct()
+        {
+            string[] orderedDictBottomThree = GetOrderedIds().Reverse().ToDictionary().Keys.Take(3).ToArray();
+
+            return Int32.Parse(orderedDictBottomThree[0]) * Int32.Parse(orderedDictBottomThree[1]) * Int32.Parse(orderedDictBottomThree[2]);
         }
     }
 }
