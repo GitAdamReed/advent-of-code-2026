@@ -14,11 +14,6 @@ namespace AdventOfCode2026.Classes
         protected string InputPath { get; } = _inputPath;
         protected string OutputPath { get; } = _outputPath;
 
-        public Day()
-        {
-            CreateOutput();
-        }
-
         public override string ToString()
         {
             return GetType().Name;
@@ -30,6 +25,10 @@ namespace AdventOfCode2026.Classes
             else if (type == "output") return $"{_outputPath}{this}.txt";
             else throw new ArgumentException("Invalid text file type.");
         }
-        protected abstract void CreateOutput();
+        protected void CreateOutput<T>(T part1, T part2)
+        {
+            File.WriteAllText(GetTextFilePath("output"), $"Part 1: {part1}\n");
+            File.AppendAllText(GetTextFilePath("output"), $"Part 2: {part2}");
+        }
     }
 }

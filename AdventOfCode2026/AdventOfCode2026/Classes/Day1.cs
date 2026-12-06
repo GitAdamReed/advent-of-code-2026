@@ -8,10 +8,9 @@ namespace AdventOfCode2026.Classes
 {
     public class Day1 : Day
     {
-        protected override void CreateOutput()
+        public Day1()
         {
-            File.WriteAllText(GetTextFilePath("output"), $"Part 1: {GetMostCommonProduct()}\n");
-            File.AppendAllText(GetTextFilePath("output"), $"Part 2: {GetLeastCommonProduct()}");
+            CreateOutput(GetMostCommonProduct(), GetLeastCommonProduct());
         }
 
         private Dictionary<string, int> GetOrderedIds()
