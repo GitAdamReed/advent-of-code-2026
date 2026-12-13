@@ -22,18 +22,21 @@ namespace AdventOfCode2026.Classes
             {
                 for (int j = 1 + i; j < input.Length; j++)
                 {
-                    int currentTrees = 0;
-                    int lastDistance = 0;
+                    //int currentTrees = 0;
+                    List<int> currentTreesPairs = [];
                     for (int k = 0; k < input[i].Length; k++)
                     {
                         if (input[i][k] == '#' && input[j][k] == '#')
                         {
-                            currentTrees++;
-                            if (currentTrees > 1 && Math.Abs(i - j) == Math.Abs(lastDistance - k))
+                            foreach (int tp in currentTreesPairs)
                             {
-                                sqaureCount++;
+                                if (Math.Abs(i - j) == Math.Abs(tp - k))
+                                {
+                                    sqaureCount++;
+                                    break;
+                                }
                             }
-                            lastDistance = k;
+                            currentTreesPairs.Add(k);
                         }
                     }
                 }
