@@ -22,7 +22,6 @@ namespace AdventOfCode2026.Classes
             {
                 for (int j = 1 + i; j < input.Length; j++)
                 {
-                    //int currentTrees = 0;
                     List<int> currentTreesPairs = [];
                     for (int k = 0; k < input[i].Length; k++)
                     {
