@@ -9,38 +9,6 @@ namespace Tests
         {
         }
 
-        private static readonly string[] example0 =
-        {
-            "#...#",
-            ".....",
-            ".....",
-            ".....",
-            "#...#"
-        };
-        private readonly string[] example1 =
-        {
-            "#..#",
-            ".##.",
-            ".##.",
-            "#..#"
-        };
-        private readonly string[] example2 =
-        {
-            "#.#.#",
-            ".....",
-            "#.#.#",
-            ".....",
-            "#.#.#"
-        };
-        private readonly string[] example3 =
-        {
-            "#####",
-            "#####",
-            "#####",
-            "#####",
-            "#####"
-        };
-
         [Test]
         public void GetSquaresPassesExample0()
         {
@@ -54,6 +22,7 @@ namespace Tests
             };
             Assert.That(Day3.GetSqaures(example), Is.EqualTo(1));
         }
+
         [Test]
         public void GetSquaresPassesExample1()
         {
@@ -66,6 +35,7 @@ namespace Tests
             };
             Assert.That(Day3.GetSqaures(example), Is.EqualTo(2));
         }
+
         [Test]
         public void GetSquaresPassesExample2()
         {
@@ -79,6 +49,7 @@ namespace Tests
             };
             Assert.That(Day3.GetSqaures(example), Is.EqualTo(5));
         }
+
         [Test]
         public void GetSquaresPassesExample3()
         {

@@ -10,8 +10,8 @@ namespace AdventOfCode2026.Classes
     {
         public Day3()
         {
-            string[] day1Input = File.ReadAllLines(GetTextFilePath("input"));
-            CreateOutput(GetSqaures(day1Input), 0);
+            string[] part1Input = File.ReadAllLines(GetTextFilePath("input"));
+            CreateOutput(GetSqaures(part1Input), 0);
         }
 
         public static int GetSqaures(string[] input)
