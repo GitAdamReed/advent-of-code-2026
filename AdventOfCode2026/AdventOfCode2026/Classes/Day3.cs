@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace AdventOfCode2026.Classes
 {
@@ -10,8 +11,8 @@ namespace AdventOfCode2026.Classes
     {
         public Day3()
         {
-            string[] part1Input = File.ReadAllLines(GetTextFilePath("input"));
-            CreateOutput(GetSqaures(part1Input), 0);
+            string[] input = File.ReadAllLines(GetTextFilePath("input"));
+            CreateOutput(GetSqaures(input), GetSqauresAnyRotation(input));
         }
 
         public static int GetSqaures(string[] input)
@@ -42,6 +43,51 @@ namespace AdventOfCode2026.Classes
             }
 
             return sqaureCount;
+        }
+
+        public static int GetSqauresAnyRotation(string[] input)
+        {
+            int sqaureCount = 0;
+            List<Coord> coords = [];
+
+            for (int y = 0; y < input.Length; y++)
+            {
+                for (int x = 0; x < input[y].Length; x++)
+                {
+                    if (input[x][y] == '#') coords.Add(new Coord(x, y));
+                }
+            }
+
+            foreach (Coord coord in coords)
+            {
+                List<Coord> matches = [];
+                for (int i = 0; i < coords.Count; i++)
+                {
+                    //Coord? coordOpposite0 = coords.FirstOrDefault(co => co.X == coord.Y && co.Y == coord.X);
+                    //Coord? coordOpposite1 = coords.FirstOrDefault(co => co.X == coords[i].Y && co.Y == coords[i].X);
+                    if (!coords[i].Equals(coord) && coords.Exists(co => Math.Abs(co.X - co.Y) == Math.Abs(coord.X - coord.Y)) && coords.Exists(co => Math.Abs(co.X - co.Y) == Math.Abs(coords[i].X - coords[i].Y)))
+                    {
+                        sqaureCount++;
+                        //coords.Remove(coords[i]);
+                        //coords.Remove(coord);
+                        break;
+                    }
+                }
+            }
+
+            return sqaureCount;
+        }
+
+        private readonly struct Coord
+        {
+            public Coord(int x, int y)
+            {
+                X = x;
+                Y = y;
+            }
+
+            public int X { get; }
+            public int Y { get; }
         }
     }
 }

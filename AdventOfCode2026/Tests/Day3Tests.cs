@@ -2,7 +2,7 @@
 
 namespace Tests
 {
-    public class Day3Tests
+    public class Day3TestsPart1
     {
         [SetUp]
         public void Setup()
@@ -62,6 +62,23 @@ namespace Tests
                 "#####"
             };
             Assert.That(Day3.GetSqaures(example), Is.EqualTo(30));
+        }
+    }
+
+    public class Day3TestsPart2
+    {
+        [Test]
+        public void GetSquaresAnyRotationPassesExample0()
+        {
+            string[] example =
+            {
+                ".#...",
+                "....#",
+                ".....",
+                "#....",
+                "...#."
+            };
+            Assert.That(Day3.GetSqauresAnyRotation(example), Is.EqualTo(1));
         }
     }
 }
