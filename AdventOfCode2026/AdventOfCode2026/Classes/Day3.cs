@@ -58,24 +58,26 @@ namespace AdventOfCode2026.Classes
                 }
             }
 
-            List<int> excludedIndexes = [];
+            List<Coord> excludedCoords = [];
             foreach (Coord coord in coords)
             {
                 //Coord[] coordsCopy = [];
                 //coords.CopyTo(coordsCopy);
                 for (int i = 0; i < coords.Count; i++)
                 {
-                    Coord coordOpposite0 = coords.FirstOrDefault(co => Math.Abs(co.X - co.Y) == Math.Abs(coord.X - coord.Y));
-                    Coord coordOpposite1 = coords.FirstOrDefault(co => Math.Abs(co.X - co.Y) == Math.Abs(coords[i].X - coords[i].Y));
-                    if (!coords[i].Equals(coord) && !coordOpposite0.IsDefault() && !coordOpposite1.IsDefault())
+                    if (coords[i].IsEqual(coord)) continue;
+
+                    Coord coordOpposite0 = coords.FirstOrDefault(co => Math.Abs(co.X - co.Y) == Math.Abs(coord.X - coord.Y) && !co.IsEqual(coord), new Coord(0, 0));
+                    Coord coordOpposite1 = coords.FirstOrDefault(co => Math.Abs(co.X - co.Y) == Math.Abs(coords[i].X - coords[i].Y) && !co.IsEqual(coords[i]), new Coord(0, 0));
+                    if (!coordOpposite0.IsDefault() && !coordOpposite1.IsDefault() && !excludedCoords.Any(x => x.IsEqual(coord)) && !excludedCoords.Any(x => x.IsEqual(coords[i])))
                     {
                         sqaureCount++;
                         //coords.Remove(coords[i]);
                         //coords.Remove(coord);
-                        excludedIndexes.Add(coords.IndexOf(coord));
-                        excludedIndexes.Add(coords.IndexOf(coords[i]));
-                        excludedIndexes.Add(coords.IndexOf(coordOpposite0));
-                        excludedIndexes.Add(coords.IndexOf(coordOpposite1));
+                        excludedCoords.Add(coordOpposite0);
+                        excludedCoords.Add(coordOpposite1);
+                        //if (!coordOpposite0.IsDefault()) excludedIndexes.Add(coords.IndexOf(coordOpposite0));
+                        //if (!coordOpposite1.IsDefault()) excludedIndexes.Add(coords.IndexOf(coordOpposite1));
                         break;
                     }
                 }
@@ -98,6 +100,11 @@ namespace AdventOfCode2026.Classes
             public readonly bool IsDefault()
             {
                 return X == 0 && Y == 0;
+            }
+
+            public readonly bool IsEqual(Coord co)
+            {
+                return X == co.X && Y == co.Y;
             }
         }
     }
