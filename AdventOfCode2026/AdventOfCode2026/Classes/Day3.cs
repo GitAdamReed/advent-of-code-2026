@@ -69,6 +69,7 @@ namespace AdventOfCode2026.Classes
 
                     Coord coordOpposite0 = coords.FirstOrDefault(co => Math.Abs(co.X - co.Y) == Math.Abs(coord.X - coord.Y) && !co.IsEqual(coord), new Coord(0, 0));
                     Coord coordOpposite1 = coords.FirstOrDefault(co => Math.Abs(co.X - co.Y) == Math.Abs(coords[i].X - coords[i].Y) && !co.IsEqual(coords[i]), new Coord(0, 0));
+
                     if (!coordOpposite0.IsDefault() && !coordOpposite1.IsDefault() && !excludedCoords.Any(x => x.IsEqual(coord)) && !excludedCoords.Any(x => x.IsEqual(coords[i])))
                     {
                         sqaureCount++;
