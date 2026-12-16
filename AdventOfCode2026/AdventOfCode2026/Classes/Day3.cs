@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -43,6 +44,36 @@ namespace AdventOfCode2026.Classes
             }
 
             return sqaureCount;
+        }
+
+        public static int GetSqauresAnyRotationV2(string[] input)
+        {
+            int sqaureCount = 0;
+            string[] array = input;
+
+            for (int i = 0; i < input.Length * input[0].Length; i++)
+            {
+                sqaureCount += GetSqaures(array);
+                array = Shift(input);
+            }
+
+            return sqaureCount;
+        }
+
+        private static string[] Shift(string[] array)
+        {
+            
+            var result = array.ToList();
+            for (int i = 0; i < array.Length; i++)
+            {
+                StringBuilder sb = new(result[(i + 1) % array[i].Length]);
+                sb.Append(array[i], array[i].Length - 1, 1);
+                //result[(i + 1) % array[i].Length] = result[(i + 1) % array[i].Length].Prepend(array[i].Last());
+                result[(i + 1) % array[i].Length] = sb.ToString();
+                result[i] = result[i].Remove(result[i].Length - 1);
+            }
+
+            return result.ToArray();
         }
 
         public static int GetSqauresAnyRotation(string[] input)

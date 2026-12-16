@@ -78,7 +78,7 @@ namespace Tests
                 "#....",
                 "...#."
             };
-            Assert.That(Day3.GetSqauresAnyRotation(example), Is.EqualTo(1));
+            Assert.That(Day3.GetSqauresAnyRotationV2(example), Is.EqualTo(1));
         }
     }
 }
